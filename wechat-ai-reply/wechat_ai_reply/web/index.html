@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>微信自动回复控制台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="brand">
+          <div class="mark">WX</div>
+          <div>
+            <div class="eyebrow">CONTROL SUITE</div>
+            <h1>运营控制台</h1>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="控制台导航">
+          <button class="nav-item active" data-view="overview">总览面板</button>
+          <button class="nav-item" data-view="operations">操作中心</button>
+          <button class="nav-item" data-view="risk">风控设置</button>
+          <button class="nav-item" data-view="knowledge">知识库与模型</button>
+          <button class="nav-item" data-view="service">后台服务</button>
+          <button class="nav-item" data-view="dingding">钉钉协同</button>
+          <button class="nav-item" data-view="data">数据中心</button>
+          <button class="nav-item" data-view="help">帮助文档</button>
+        </nav>
+
+        <div class="signal">
+          <p>面向正式运营场景的微信自动回复控制台，保留核心能力与常用操作路径。</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">WECHAT AUTOMATION</p>
+            <h2 id="view-title">总览面板</h2>
+          </div>
+          <div class="status-row">
+            <span id="run-status" class="pill muted">未启动</span>
+            <span id="send-status" class="pill muted">仿真模式</span>
+            <span id="model-status" class="pill">DeepSeek</span>
+          </div>
+        </div>
+
+        <section class="view active" id="overview">
+          <div class="metrics">
+            <div class="metric">
+              <span>自动回复</span>
+              <strong id="metric-running">关闭</strong>
+            </div>
+            <div class="metric">
+              <span>人工接管</span>
+              <strong id="metric-manual">关闭</strong>
+            </div>
+            <div class="metric">
+              <span>今日回复</span>
+              <strong id="metric-replies">0</strong>
+            </div>
+            <div class="metric">
+              <span>今日实发</span>
+              <strong id="metric-sent">0</strong>
+            </div>
+          </div>
+
+          <div class="band">
+            <div>
+              <p class="eyebrow">RECENT SIGNAL</p>
+              <h3 id="recent-signal">等待事件</h3>
+            </div>
+            <button class="ghost" data-action="refresh">刷新全部</button>
+          </div>
+
+          <div class="log-panel">
+            <div class="section-title">
+              <h3>实时记录</h3>
+              <span id="last-error"></span>
+            </div>
+            <div id="event-list" class="event-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="operations">
+          <div class="actions">
+            <button class="primary" data-action="start">启动机器人</button>
+            <button data-action="stop">停止机器人</button>
+            <button data-action="check">运行环境自检</button>
+            <button data-action="export">导出统计 CSV</button>
+            <button data-action="backup">备份聊天记录</button>
+          </div>
+          <pre id="check-result" class="result"></pre>
+        </section>
+
+        <section class="view" id="risk">
+          <form id="risk-form" class="form-grid">
+            <label class="switch">
+              <input type="checkbox" name="bot.dry_run" />
+              <span>仿真模式</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="bot.manual_takeover" />
+              <span>人工接管</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="bot.reply_private" />
+              <span>回复私聊</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="bot.reply_group" />
+              <span>回复群聊</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="bot.reply_group_only_when_at" />
+              <span>群聊仅 @ 时回复</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="bot.handoff_on_risk" />
+              <span>高风险托管</span>
+            </label>
+            <label>
+              冷却秒数
+              <input type="number" min="0" name="bot.cooldown_seconds" />
+            </label>
+            <label>
+              回复字数上限
+              <input type="number" min="80" name="bot.max_reply_chars" />
+            </label>
+            <label class="wide">
+              允许列表
+              <textarea name="bot.allowlist" rows="3"></textarea>
+            </label>
+            <label class="wide">
+              阻止列表
+              <textarea name="bot.blocklist" rows="3"></textarea>
+            </label>
+            <label class="wide">
+              风险关键词
+              <textarea name="bot.risk_keywords" rows="3"></textarea>
+            </label>
+            <label class="wide">
+              高风险托管回复
+              <textarea name="bot.handoff_reply" rows="3"></textarea>
+            </label>
+            <button class="primary wide" type="submit">保存风控设置</button>
+          </form>
+        </section>
+
+        <section class="view" id="knowledge">
+          <div class="split">
+            <form id="knowledge-form">
+              <div class="section-title">
+                <h3>知识库编辑器</h3>
+                <button class="primary" type="submit">保存知识库</button>
+              </div>
+              <textarea id="knowledge-text" rows="18" spellcheck="false"></textarea>
+              <div class="upload-row">
+                <input id="knowledge-file" type="file" accept=".txt,.md,.csv,.xlsx,.xlsm" />
+                <button type="button" data-action="import">导入资料</button>
+              </div>
+            </form>
+
+            <form id="model-form" class="model-form">
+              <h3>模型参数</h3>
+              <label>
+                Base URL
+                <input name="ai.base_url" />
+              </label>
+              <label>
+                模型
+                <input name="ai.model" />
+              </label>
+              <label>
+                Temperature
+                <input type="number" step="0.1" min="0" max="2" name="ai.temperature" />
+              </label>
+              <label>
+                Max Tokens
+                <input type="number" min="64" name="ai.max_tokens" />
+              </label>
+              <label>
+                请求超时秒
+                <input type="number" min="5" name="ai.timeout_seconds" />
+              </label>
+              <label>
+                知识上限字符数
+                <input type="number" min="0" name="knowledge.max_chars" />
+              </label>
+              <label>
+                检索片段数
+                <input type="number" min="1" name="knowledge.top_k" />
+              </label>
+              <label class="wide">
+                系统提示词
+                <textarea name="ai.system_prompt" rows="7"></textarea>
+              </label>
+              <button class="primary" type="submit">保存模型参数</button>
+              <div class="test-ai">
+                <textarea id="test-text" rows="4">客户问：这个产品还有货吗？多少钱？</textarea>
+                <button type="button" data-action="test-ai">测试 DeepSeek</button>
+                <pre id="test-result" class="result"></pre>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="service">
+          <form id="service-form" class="form-grid">
+            <label>
+              微信适配器
+              <select name="bot.adapter">
+                <option value="weixin-qt">新版微信窗口自动化</option>
+                <option value="wxauto">wxauto 窗口自动化</option>
+                <option value="wcferry">WeChatFerry</option>
+              </select>
+            </label>
+            <label>
+              WCF Host
+              <input name="wcf.host" placeholder="本机留空" />
+            </label>
+            <label>
+              WCF Port
+              <input type="number" name="wcf.port" />
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="wcf.debug" />
+              <span>调试模式</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="wcf.block_login" />
+              <span>等待登录</span>
+            </label>
+            <button class="primary wide" type="submit">保存后台服务</button>
+          </form>
+        </section>
+
+        <section class="view" id="dingding">
+          <div class="empty-state">
+            <h3>协同通道</h3>
+            <p>当前版本保留配置入口。</p>
+          </div>
+        </section>
+
+        <section class="view" id="data">
+          <div class="actions compact">
+            <button data-action="export">导出统计 CSV</button>
+            <button data-action="backup">备份聊天记录</button>
+            <button data-action="refresh">刷新数据</button>
+          </div>
+          <div id="data-events" class="event-list"></div>
+        </section>
+
+        <section class="view" id="help">
+          <div class="empty-state">
+            <h3>本地运行</h3>
+            <p>配置文件、知识库和事件记录保存在当前项目目录。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

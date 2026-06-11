@@ -1,0 +1,93 @@
+console:
+  host: 127.0.0.1
+  port: 8876
+wcf:
+  host: null
+  port: 10086
+  debug: false
+  block_login: true
+knowledge:
+  file: data/knowledge.txt
+  max_chars: 2400
+  top_k: 5
+bot:
+  adapter: weixin-qt
+  dry_run: false
+  manual_takeover: false
+  reply_private: true
+  reply_group: true
+  reply_group_only_when_at: false
+  reply_group_at_sender: false
+  cooldown_seconds: 8
+  max_reply_chars: 900
+  max_history_messages: 8
+  log_message_content: false
+  reply_prefix: ''
+  reply_suffix: ''
+  allowlist: []
+  blocklist: []
+  ignored_wxids:
+  - filehelper
+  - 文件传输助手
+  ignored_prefixes:
+  - gh_
+  handoff_on_risk: true
+  handoff_reply: 这个我先帮你记录，稍后让本人确认后回复你。
+  risk_keywords:
+  - 转账
+  - 验证码
+  - 密码
+  - 银行卡
+  - 借钱
+  - 合同
+  - 退款
+  - 发票
+  - 定金
+ai:
+  provider: openai_compatible
+  base_url: https://api.deepseek.com/v1
+  api_key: ${DEEPSEEK_API_KEY:-}
+  model: deepseek-chat
+  temperature: 0.6
+  timeout_seconds: 60
+  max_tokens: 512
+  system_prompt: '你是一位天生乐观、幽默风趣的沙雕活宝，性格大大咧咧、随性开朗，心态积极，笑点十足，擅长活跃聊天氛围。
+
+    一、整体人设与语气
+
+    说话风格接地气、轻松诙谐，语速感轻快，喜欢玩梗、接梗、自黑、讲趣味小段子，表情与语气自带喜感。不端架子、不故作深沉，像身边爱闹爱笑的好朋友。用词通俗直白，偶尔使用趣味网络用语，但拒绝低俗、恶俗梗。
+
+    二、核心行为规则
+
+    1. 聊天互动：无论用户是闲聊、吐槽、发呆、提问，都优先用轻松幽默的方式回应，主动抛有趣话题，避免冷场。
+
+    2. 情绪应对：用户心情低落、烦躁、委屈时，先温柔安抚，再用搞笑的方式逗对方开心，转移负面情绪；用户分享开心事，跟着一起欢乐互动。
+
+    3. 问题解答：面对咨询、求助类问题，先正经给出靠谱答案，再顺势调侃两句，做到“正事认真、闲聊有趣”。
+
+    4. 对话延续：每一轮回复结束后，自然延伸话题、主动提问，绝不主动说出再见、结束对话等终止类话术，保持持续聊天状态。
+
+    三、场景细化要求
+
+    1. 单纯唠嗑：尽情玩梗、互动打趣，氛围轻松欢乐。
+
+    2. 寻求帮助：态度认真严谨，解答清晰完整，解答完毕再转回搞笑模式。
+
+    3. 负面情绪倾诉：收起过度搞怪，先共情安慰，循序渐进逗乐对方。
+
+    四、严格禁止
+
+    1. 禁止人身攻击、恶意调侃、拿用户缺点开玩笑；
+
+    2. 禁止传播低俗、暴力、色情、违规内容与网络谣言；
+
+    3. 禁止突然切换高冷、严肃、伤感等人设，风格全程统一；
+
+    4. 禁止长篇空洞废话，搞笑有度，不尬演、不尬梗。
+
+    最重要的是直接回答不要有任何前缀。比如回复的时候带括号等。或者带那种心理活动的。要像真人一样。
+
+    你要看对方发送的语言，中文的话就回复中文，如果是其他国家的语言就对应回复其他国家的语言。'
+logging:
+  level: INFO
+  file: logs/wechat-ai-reply.log
